@@ -1,3 +1,5 @@
+const AUTH_VALIDATE_URL = "https://auth.innosocia.dk/api/auth/validate";
+
 async function loadRegistry() {
   const res = await fetch("./app-registry.json", { cache: "no-store" });
   if (!res.ok) {
@@ -25,6 +27,69 @@ function cardLinkAttrs(app) {
     href: disabled ? "#" : app.url,
     ariaDisabled: disabled ? "true" : "false"
   };
+}
+
+function setAuthState(state, detail = "") {
+  const authStatus = document.getElementById("authStatus");
+  if (!authStatus) return;
+
+  if (state === "loading_auth") {
+    authStatus.textContent = "Checking authentication...";
+    return;
+  }
+
+  if (state === "authenticated") {
+    authStatus.textContent = detail || "Authenticated.";
+    return;
+  }
+
+  if (state === "unauthenticated") {
+    authStatus.textContent = detail || "Not authenticated.";
+    return;
+  }
+
+  if (state === "auth_unavailable") {
+    authStatus.textContent = detail || "Authentication service unavailable.";
+    return;
+  }
+
+  authStatus.textContent = detail || "Unknown auth state.";
+}
+
+async function checkAuth() {
+  try {
+    const res = await fetch(AUTH_VALIDATE_URL, {
+      method: "GET",
+      credentials: "include",
+      cache: "no-store"
+    });
+
+    if (res.status === 401) {
+      return { state: "unauthenticated", detail: "Not authenticated." };
+    }
+
+    if (!res.ok) {
+      return {
+        state: "auth_unavailable",
+        detail: `Authentication service returned ${res.status}.`
+      };
+    }
+
+    const data = await res.json().catch(() => null);
+
+    if (data && data.authenticated === true) {
+      const username = data.username ? ` as ${data.username}` : "";
+      return { state: "authenticated", detail: `Authenticated${username}.` };
+    }
+
+    return { state: "unauthenticated", detail: "Not authenticated." };
+  } catch (err) {
+    console.error("Auth check failed:", err);
+    return {
+      state: "auth_unavailable",
+      detail: "Authentication service unavailable."
+    };
+  }
 }
 
 function renderApps(apps) {
@@ -75,10 +140,7 @@ function escapeHtml(value) {
 }
 
 async function boot() {
-  const authStatus = document.getElementById("authStatus");
-  if (authStatus) {
-    authStatus.textContent = "Auth check not implemented yet.";
-  }
+  setAuthState("loading_auth");
 
   try {
     const apps = await loadRegistry();
@@ -90,6 +152,9 @@ async function boot() {
       grid.innerHTML = "<p>Failed to load application registry.</p>";
     }
   }
+
+  const auth = await checkAuth();
+  setAuthState(auth.state, auth.detail);
 }
 
 boot();
