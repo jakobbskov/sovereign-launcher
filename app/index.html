@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sovereign Launcher</title>
+  <meta name="description" content="Minimal shared entry point for the Sovereign app ecosystem.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">Sovereign</p>
+      <h1>Sovereign Launcher</h1>
+      <p class="intro">
+        A minimal shared entry point for the Sovereign app ecosystem.
+      </p>
+    </header>
+
+    <section class="panel">
+      <h2>Auth status</h2>
+      <p id="authStatus">Loading auth state...</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Applications</h2>
+        <p class="section-copy">Available Sovereign apps are listed below.</p>
+      </div>
+      <div id="appGrid" class="app-grid">
+        <p>Loading app registry...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

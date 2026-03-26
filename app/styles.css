@@ -1,0 +1,145 @@
+:root {
+  color-scheme: light dark;
+  --bg: #0f1115;
+  --panel: #171a21;
+  --panel-border: #2a2f3a;
+  --text: #e8ecf3;
+  --muted: #aab4c3;
+  --accent: #8fb3ff;
+  --accent-strong: #c7d8ff;
+  --ok: #98d8aa;
+  --warn: #e7c97f;
+  --disabled: #7f8896;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.shell {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+.hero {
+  padding: 1rem 0 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.05;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.intro,
+.section-copy,
+#authStatus,
+.app-description,
+.app-meta {
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.25rem;
+}
+
+.section-head {
+  margin-bottom: 1rem;
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.app-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.app-card h3 {
+  margin: 0;
+}
+
+.app-meta {
+  font-size: 0.9rem;
+}
+
+.app-status {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  border: 1px solid var(--panel-border);
+}
+
+.status-active {
+  color: var(--ok);
+}
+
+.status-planned,
+.status-unavailable {
+  color: var(--warn);
+}
+
+.app-link {
+  display: inline-block;
+  width: fit-content;
+  margin-top: auto;
+  text-decoration: none;
+  color: var(--accent-strong);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+}
+
+.app-link[aria-disabled="true"] {
+  pointer-events: none;
+  color: var(--disabled);
+  border-color: var(--panel-border);
+  opacity: 0.7;
+}
+
+@media (max-width: 640px) {
+  .shell {
+    width: min(100% - 1rem, 100%);
+    padding-top: 1rem;
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+}
