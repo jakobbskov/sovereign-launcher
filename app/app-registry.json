@@ -1,0 +1,34 @@
+[
+  {
+    "id": "strength",
+    "name": "Sovereign Strength",
+    "description": "Strength training and progression tracking.",
+    "url": "https://strength.innosocia.dk",
+    "status": "active",
+    "requires_auth": true
+  },
+  {
+    "id": "planta",
+    "name": "Sovereign Planta",
+    "description": "Plant care and household maintenance.",
+    "url": "https://plants.innosocia.dk",
+    "status": "active",
+    "requires_auth": true
+  },
+  {
+    "id": "finance",
+    "name": "Sovereign Finance",
+    "description": "Personal finance and decision support.",
+    "url": "https://finance.innosocia.dk",
+    "status": "active",
+    "requires_auth": true
+  },
+  {
+    "id": "mind",
+    "name": "Sovereign Mind",
+    "description": "Decision audit and reflective reasoning.",
+    "url": "",
+    "status": "planned",
+    "requires_auth": true
+  }
+]
